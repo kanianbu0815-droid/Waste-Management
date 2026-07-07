@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearBin | Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dash-body">
+
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="brand-mark small">CB</span>
+    <span class="brand-name">ClearBin</span>
+  </div>
+  <div class="topbar-user">
+    <span id="userGreeting">Hi, User</span>
+    <button id="logoutBtn" class="btn-ghost small">Log out</button>
+  </div>
+</header>
+
+<!-- signature element: bin-color filter rail, doubles as category legend -->
+<nav class="bin-tabs" id="binTabs">
+  <button class="bin-tab active" data-cat="all">All</button>
+  <button class="bin-tab wet" data-cat="wet">Wet waste</button>
+  <button class="bin-tab dry" data-cat="dry">Dry waste</button>
+  <button class="bin-tab hazard" data-cat="hazard">Hazardous</button>
+  <button class="bin-tab ewaste" data-cat="ewaste">E-waste</button>
+</nav>
+
+<main class="dash-main">
+
+  <!-- Stats -->
+  <section class="stats-row">
+    <div class="stat-card">
+      <span class="stat-label">Items scanned</span>
+      <span class="stat-value mono" id="statScanned">0</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Diverted from landfill</span>
+      <span class="stat-value mono" id="statDiverted">0%</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Most common category</span>
+      <span class="stat-value mono" id="statTop">—</span>
+    </div>
+  </section>
+
+  <div class="dash-grid">
+
+    <!-- Upload card -->
+    <section class="card upload-card">
+      <p class="eyebrow">Step 1 — 03</p>
+      <h2>Scan a waste item</h2>
+      <p class="card-sub">Upload a photo. The classifier below is a demo simulation — wire it to a real model when you're ready.</p>
+
+      <label class="dropzone" id="dropzone" for="imageInput">
+        <span class="dz-icon">＋</span>
+        <span class="dz-text">Click or drop an image here</span>
+        <input type="file" id="imageInput" accept="image/*" hidden>
+      </label>
+
+      <img id="preview" class="preview-img" alt="" hidden>
+
+      <button class="btn-primary" id="classifyBtn" disabled>Classify item</button>
+    </section>
+
+    <!-- Process timeline -->
+    <section class="card process-card">
+      <p class="eyebrow">How it works</p>
+      <h2>The sorting pipeline</h2>
+
+      <ol class="timeline" id="timeline">
+        <li class="tl-step" data-step="1">
+          <span class="tl-dot"></span>
+          <div>
+            <h3>Upload</h3>
+            <p>Image is captured from the device or camera.</p>
+          </div>
+        </li>
+        <li class="tl-step" data-step="2">
+          <span class="tl-dot"></span>
+          <div>
+            <h3>Pre-process</h3>
+            <p>Image is resized and checked for clarity.</p>
+          </div>
+        </li>
+        <li class="tl-step" data-step="3">
+          <span class="tl-dot"></span>
+          <div>
+            <h3>Classify</h3>
+            <p>Model assigns a category: wet, dry, hazardous, or e-waste.</p>
+          </div>
+        </li>
+        <li class="tl-step" data-step="4">
+          <span class="tl-dot"></span>
+          <div>
+            <h3>Route</h3>
+            <p>App shows the correct bin and disposal instructions.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Result card -->
+    <section class="card result-card" id="resultCard" hidden>
+      <p class="eyebrow">Result</p>
+      <h2 id="resultCategory">—</h2>
+      <div class="confidence-bar">
+        <div class="confidence-fill" id="confidenceFill"></div>
+      </div>
+      <p class="mono" id="confidenceLabel">Confidence: —</p>
+      <p id="resultAdvice" class="advice"></p>
+    </section>
+
+    <!-- History -->
+    <section class="card history-card">
+      <p class="eyebrow">Log</p>
+      <h2>Recent scans</h2>
+      <ul class="history-list" id="historyList">
+        <li class="empty-row">Nothing scanned yet — try the upload panel.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="rail" aria-hidden="true">
+  <span class="rail-seg rail-wet" style="--i:0">Wet</span>
+  <span class="rail-seg rail-dry" style="--i:1">Dry</span>
+  <span class="rail-seg rail-hazard" style="--i:2">Hazardous</span>
+  <span class="rail-seg rail-ewaste" style="--i:3">E-waste</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

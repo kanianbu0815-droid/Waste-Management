@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearBin | Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-screen">
+
+  <!-- LEFT: brand / illustration panel -->
+  <aside class="login-brand">
+    <div class="brand-top">
+      <span class="brand-mark">CB</span>
+      <span class="brand-name">ClearBin</span>
+    </div>
+
+    <h1 class="brand-headline">Waste doesn't<br>sort itself.<br>Now it can.</h1>
+    <p class="brand-sub">A smart segregation assistant built for SIH — upload a photo of waste and get an instant category and disposal route.</p>
+
+    <div class="rail" aria-hidden="true">
+      <span class="rail-seg rail-wet" style="--i:0">Wet</span>
+      <span class="rail-seg rail-dry" style="--i:1">Dry</span>
+      <span class="rail-seg rail-hazard" style="--i:2">Hazardous</span>
+      <span class="rail-seg rail-ewaste" style="--i:3">E-waste</span>
+    </div>
+  </aside>
+
+  <!-- RIGHT: login form -->
+  <main class="login-panel">
+    <form class="login-card" id="loginForm" autocomplete="off">
+      <p class="eyebrow">Sign in</p>
+      <h2>Welcome back</h2>
+      <p class="form-sub">Use the demo account below, or create one on the spot — it's stored on this device only.</p>
+
+      <label class="field">
+        <span>Username</span>
+        <input type="text" id="username" placeholder="admin" required>
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </label>
+
+      <p class="hint">Demo login: <code>admin</code> / <code>admin123</code></p>
+
+      <p class="error-msg" id="errorMsg" role="alert"></p>
+
+      <button type="submit" class="btn-primary">Enter dashboard</button>
+      <button type="button" class="btn-ghost" id="registerBtn">Create a quick account instead</button>
+    </form>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
